@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Comic Sans MS', sans-serif; }
+        body { margin: 20px; background-color: #f1f1f1; }
+        header { background-color: #80bfff; padding: 40px; text-align: center; font-size: 40px; color: white; }
+        .container { display: flex; background-color: white; margin-top: 5px; }
+        nav { flex: 20%; background-color: #80bfff; padding: 20px; }
+        nav a { display: block; color: blue; padding: 8px 0; text-decoration: underline; font-weight: bold; }
+        main { flex: 80%; padding: 15px; background-color: #b3ecff; }
+        .form-container { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 2px solid #80bfff; }
+        .form-group { margin-bottom: 10px; display: inline-block; width: 24%; }
+        label { display: block; font-weight: bold; font-size: 13px; }
+        input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        .btn-submit { background-color: #80bfff; color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; background-color: white; font-size: 13px; }
+        th, td { border: 2px solid #80bfff; padding: 8px; text-align: left; }
+        th { background-color: #80bfff; color: white; }
+    </style>
+</head>
+<body>
+    <header>CLIENTES / PACIENTES</header>
+    <div class="container">
+        <nav><a href="index.html">INICIO</a><a href="propietarios.html">PROPIETARIOS</a><a href="clientes.html">CLIENTES</a><a href="medicos.html">MEDICOS</a><a href="citas.html">CITAS</a></nav>
+        <main>
+            <div class="form-container">
+                <h3>Alta de Mascota</h3>
+                <form id="formClientes">
+                    <div class="form-group"><label>Nombre Mascota:</label><input type="text" id="c_nom" required></div>
+                    <div class="form-group"><label>ID Cliente:</label><input type="text" id="c_id" required></div>
+                    <div class="form-group"><label>Animal:</label><input type="text" id="c_ani" required></div>
+                    <div class="form-group"><label>Motivo:</label><input type="text" id="c_mot" required></div>
+                    <div class="form-group"><label>Peso:</label><input type="text" id="c_pes" required></div>
+                    <div class="form-group"><label>Temp:</label><input type="text" id="c_tem" required></div>
+                    <div class="form-group"><label>Rabia:</label><input type="text" id="c_rab" required></div>
+                    <div class="form-group"><label>Sarna:</label><input type="text" id="c_sar" required></div>
+                    <button type="submit" class="btn-submit">Registrar Paciente</button>
+                </form>
+            </div>
+            <table id="tablaClientes">
+                <thead><tr><th>Nombre</th><th>ID_clientes</th><th>Animal</th><th>Motivo</th><th>Peso</th><th>Temp</th><th>Rabia</th><th>Sarna</th></tr></thead>
+                <tbody>
+                    <tr><td>Max</td><td>P001</td><td>Perro</td><td>Vacuna</td><td>25kg</td><td>38.5</td><td>Si</td><td>No</td></tr>
+                    <tr><td>Luna</td><td>P002</td><td>Gato</td><td>Peso</td><td>4kg</td><td>38.1</td><td>Si</td><td>Si</td></tr>
+                    <tr><td>Rocky</td><td>P003</td><td>Perro</td><td>Dental</td><td>8kg</td><td>38.7</td><td>Si</td><td>No</td></tr>
+                    <tr><td>Mia</td><td>P004</td><td>Gato</td><td>Oído</td><td>3kg</td><td>39.2</td><td>Si</td><td>No</td></tr>
+                    <tr><td>Toby</td><td>P005</td><td>Perro</td><td>Trauma</td><td>5kg</td><td>38.4</td><td>No</td><td>No</td></tr>
+                    <tr><td>Bella</td><td>P006</td><td>Perro</td><td>Rutina</td><td>22kg</td><td>38.6</td><td>Si</td><td>Si</td></tr>
+                    <tr><td>Coco</td><td>P007</td><td>Ave</td><td>Corte</td><td>0.1kg</td><td>40.2</td><td>N/A</td><td>No</td></tr>
+                    <tr><td>Simbá</td><td>P008</td><td>Gato</td><td>Cirugía</td><td>4kg</td><td>38.3</td><td>Si</td><td>No</td></tr>
+                    <tr><td>Bruno</td><td>P009</td><td>Perro</td><td>Piel</td><td>30kg</td><td>38.8</td><td>Si</td><td>Si</td></tr>
+                    <tr><td>Pelusa</td><td>P010</td><td>Gato</td><td>Gusanos</td><td>3kg</td><td>38.2</td><td>Si</td><td>No</td></tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+    <script>
+        document.getElementById('formClientes').onsubmit = function(e){
+            e.preventDefault();
+            let tabla = document.getElementById('tablaClientes').getElementsByTagName('tbody')[0];
+            let fila = tabla.insertRow();
+            fila.innerHTML = `<td>${document.getElementById('c_nom').value}</td><td>${document.getElementById('c_id').value}</td><td>${document.getElementById('c_ani').value}</td><td>${document.getElementById('c_mot').value}</td><td>${document.getElementById('c_pes').value}</td><td>${document.getElementById('c_tem').value}</td><td>${document.getElementById('c_rab').value}</td><td>${document.getElementById('c_sar').value}</td>`;
+            this.reset();
+        };
+    </script>
+</body>
+</html>

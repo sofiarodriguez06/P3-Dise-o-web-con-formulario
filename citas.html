@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Citas</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Comic Sans MS', sans-serif; }
+        body { margin: 20px; background-color: #f1f1f1; }
+        header { background-color: #80bfff; padding: 40px; text-align: center; font-size: 40px; color: white; }
+        .container { display: flex; background-color: white; margin-top: 5px; }
+        nav { flex: 20%; background-color: #80bfff; padding: 20px; }
+        nav a { display: block; color: blue; padding: 8px 0; text-decoration: underline; font-weight: bold; }
+        main { flex: 80%; padding: 15px; background-color: #b3ecff; }
+        .form-container { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 2px solid #80bfff; }
+        .form-group { margin-bottom: 10px; display: inline-block; width: 32%; }
+        input { width: 100%; padding: 8px; border: 1px solid #ccc; }
+        .btn-submit { background-color: #80bfff; color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; background-color: white; font-size: 13px; }
+        th, td { border: 2px solid #80bfff; padding: 8px; }
+        th { background-color: #80bfff; color: white; }
+    </style>
+</head>
+<body>
+    <header>AGENDA DE CITAS</header>
+    <div class="container">
+        <nav><a href="index.html">INICIO</a><a href="propietarios.html">PROPIETARIOS</a><a href="clientes.html">CLIENTES</a><a href="medicos.html">MEDICOS</a><a href="citas.html">CITAS</a></nav>
+        <main>
+            <div class="form-container">
+                <h3>Agendar Cita</h3>
+                <form id="formCitas">
+                    <div class="form-group"><label>Día:</label><input type="text" id="ci_dia"></div>
+                    <div class="form-group"><label>Paciente:</label><input type="text" id="ci_pac"></div>
+                    <div class="form-group"><label>Razón:</label><input type="text" id="ci_raz"></div>
+                    <div class="form-group"><label>Tratamiento:</label><input type="text" id="ci_tra"></div>
+                    <div class="form-group"><label>Hora:</label><input type="text" id="ci_hor"></div>
+                    <div class="form-group"><label>Emergencia:</label><input type="text" id="ci_eme"></div>
+                    <div class="form-group"><label>Notas:</label><input type="text" id="ci_not"></div>
+                    <button type="submit" class="btn-submit">Agendar</button>
+                </form>
+            </div>
+            <table id="tablaCitas">
+                <thead><tr><th>Día/Cita</th><th>Paciente</th><th>Razón</th><th>Tratamiento</th><th>Hora</th><th>Emergencia</th><th>Notas</th></tr></thead>
+                <tbody>
+                    <tr><td>25-May</td><td>Max</td><td>Vacuna</td><td>Quíntuple</td><td>09:00</td><td>656-0000</td><td>Carnet</td></tr>
+                    <tr><td>25-May</td><td>Rocky</td><td>Dental</td><td>Limpieza</td><td>11:30</td><td>656-1111</td><td>Ayuno</td></tr>
+                    <tr><td>26-May</td><td>Luna</td><td>Dieta</td><td>Croquetas</td><td>16:00</td><td>656-2222</td><td>Peso</td></tr>
+                    <tr><td>26-May</td><td>Mia</td><td>Oído</td><td>Gotas</td><td>17:30</td><td>656-4444</td><td>Agresiva</td></tr>
+                    <tr><td>27-May</td><td>Toby</td><td>Pata</td><td>Férula</td><td>08:30</td><td>656-5555</td><td>Rayos X</td></tr>
+                    <tr><td>27-May</td><td>Bella</td><td>Gripa</td><td>Jarabe</td><td>10:00</td><td>656-6666</td><td>Sana</td></tr>
+                    <tr><td>28-May</td><td>Coco</td><td>Pico</td><td>Lijado</td><td>15:15</td><td>656-7777</td><td>Jaula</td></tr>
+                    <tr><td>28-May</td><td>Simbá</td><td>Celo</td><td>Castrar</td><td>16:45</td><td>656-8888</td><td>Ayuno</td></tr>
+                    <tr><td>29-May</td><td>Bruno</td><td>Piel</td><td>Crema</td><td>09:15</td><td>656-9999</td><td>Alergia</td></tr>
+                    <tr><td>29-May</td><td>Pelusa</td><td>Tos</td><td>Pastilla</td><td>18:00</td><td>656-1234</td><td>Gatito</td></tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+    <script>
+        document.getElementById('formCitas').onsubmit = function(e){
+            e.preventDefault();
+            let tabla = document.getElementById('tablaCitas').getElementsByTagName('tbody')[0];
+            let fila = tabla.insertRow();
+            fila.innerHTML = `<td>${document.getElementById('ci_dia').value}</td><td>${document.getElementById('ci_pac').value}</td><td>${document.getElementById('ci_raz').value}</td><td>${document.getElementById('ci_tra').value}</td><td>${document.getElementById('ci_hor').value}</td><td>${document.getElementById('ci_eme').value}</td><td>${document.getElementById('ci_not').value}</td>`;
+            this.reset();
+        };
+    </script>
+</body>
+</html>
